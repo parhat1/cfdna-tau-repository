@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a1a"/>
+      <stop offset="100%" style="stop-color:#1a1a3a"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4a90d9"/>
+      <stop offset="100%" style="stop-color:#7eb8ff"/>
+    </linearGradient>
+    <linearGradient id="accent2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e05c5c"/>
+      <stop offset="100%" style="stop-color:#ff8a8a"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" fill="url(#bg)"/>
+
+  <!-- Grid lines (subtle) -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="200" y1="0" x2="200" y2="300"/>
+    <line x1="400" y1="0" x2="400" y2="300"/>
+    <line x1="600" y1="0" x2="600" y2="300"/>
+    <line x1="800" y1="0" x2="800" y2="300"/>
+    <line x1="1000" y1="0" x2="1000" y2="300"/>
+  </g>
+
+  <!-- Fragment length distribution curves (background) -->
+  <g fill="none" stroke-width="2" opacity="0.3">
+    <!-- Healthy distribution -->
+    <path d="M50,220 Q100,220 130,180 Q160,140 180,160 Q200,180 220,200 Q250,140 280,120 Q310,100 330,130 Q350,160 370,180 Q400,200 420,210"
+          stroke="#4a90d9" filter="url(#glow)"/>
+    <!-- Cancer distribution (shifted) -->
+    <path d="M50,220 Q100,220 130,190 Q160,160 180,170 Q200,180 220,150 Q250,80 280,70 Q310,60 330,90 Q350,120 370,150 Q400,180 420,200"
+          stroke="#e05c5c" filter="url(#glow)"/>
+  </g>
+
+  <!-- τ symbol (large, glowing) -->
+  <text x="1100" y="200" font-size="140" font-weight="bold" fill="url(#accent1)" opacity="0.15" font-style="italic">τ</text>
+
+  <!-- Left panel: Title -->
+  <text x="60" y="70" font-size="14" fill="#7eb8ff" letter-spacing="3">CANCER DETECTION</text>
+  <text x="60" y="115" font-size="36" font-weight="bold" fill="#ffffff">cfDNA τ</text>
+  <text x="60" y="155" font-size="24" font-weight="300" fill="#b0b0d0">Liquid Networks for</text>
+  <text x="60" y="185" font-size="24" font-weight="300" fill="#b0b0d0">Fragmentomics</text>
+
+  <!-- Divider -->
+  <line x1="60" y1="205" x2="340" y2="205" stroke="url(#accent1)" stroke-width="2"/>
+
+  <!-- Tagline -->
+  <text x="60" y="235" font-size="13" fill="#8080a0">Time constants encode tumor biology.</text>
+  <text x="60" y="255" font-size="13" fill="#6060a0">Cross-study signal remains the frontier.</text>
+
+  <!-- Right panel: Key metrics -->
+  <g transform="translate(780, 50)">
+    <text x="0" y="0" font-size="12" fill="#6060a0">WITHIN-COHOST AUC</text>
+    <text x="0" y="45" font-size="52" font-weight="bold" fill="#4a90d9" filter="url(#glow)">0.91</text>
+    <text x="0" y="75" font-size="14" fill="#6060a0">Cristiano 2019 · CRC vs Healthy</text>
+  </g>
+
+  <g transform="translate(980, 50)">
+    <text x="0" y="0" font-size="12" fill="#6060a0">LOSO CROSS-STUDY</text>
+    <text x="0" y="45" font-size="52" font-weight="bold" fill="#e05c5c" filter="url(#glow)">0.40</text>
+    <text x="0" y="75" font-size="14" fill="#6060a0">4 studies · CfC model</text>
+  </g>
+
+  <!-- τ significance badge -->
+  <g transform="translate(780, 180)">
+    <rect x="0" y="-15" width="180" height="65" rx="8" fill="#ffffff" fill-opacity="0.05" stroke="#4a90d9" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="15" y="8" font-size="11" fill="#7eb8ff">τ SIGNAL SIGNIFICANCE</text>
+    <text x="15" y="32" font-size="22" font-weight="bold" fill="#ffffff">p = 2×10⁻⁸⁷</text>
+    <text x="15" y="48" font-size="10" fill="#6060a0">Prostate vs Healthy · Adalsteinsson</text>
+  </g>
+
+  <!-- Warning about confounding -->
+  <g transform="translate(980, 180)">
+    <rect x="0" y="-15" width="180" height="65" rx="8" fill="#ffffff" fill-opacity="0.05" stroke="#e05c5c" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="15" y="8" font-size="11" fill="#ff8a8a">DISCOVERY</text>
+    <text x="15" y="28" font-size="14" font-weight="bold" fill="#ffffff">Cancer-Study</text>
+    <text x="15" y="44" font-size="14" font-weight="bold" fill="#ffffff">Confounding</text>
+    <text x="15" y="58" font-size="10" fill="#6060a0">Each cancer from one study</text>
+  </g>
+
+  <!-- Bottom: github-style activity bar -->
+  <g transform="translate(0, 280)">
+    <rect x="0" y="0" width="1200" height="20" fill="#080818"/>
+    <rect x="0" y="0" width="600" height="20" fill="#1a472a" opacity="0.5"/>
+    <rect x="600" y="0" width="600" height="20" fill="#1a3a4a" opacity="0.5"/>
+    <text x="10" y="14" font-size="10" fill="#404060">1,106 samples · 4 cohorts · 6 cancer types</text>
+    <text x="600" y="14" font-size="10" fill="#404060" text-anchor="middle">Exploratory research · Open science</text>
+    <text x="1190" y="14" font-size="10" fill="#404060" text-anchor="end">MIT License</text>
+  </g>
+</svg>
