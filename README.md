@@ -175,7 +175,7 @@ If you have such data, please open an issue or contact us.
 ```bibtex
 @misc{cfdna_tau_2026,
   title={cfDNA τ: Fragment Time Constants Encode Tumor Biology},
-  author={},
+  author={Parhat Kaysar},
   year={2026},
   note={Exploratory research}
 }
